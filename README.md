@@ -4,7 +4,7 @@
 
 数据来自雷达学报公开 TV 样本（train 20 + val 9），自己补标了 cabin。YOLOv8n 训了一版 baseline，公式和分档代码都接好了。
 
-**有个前提要说清楚：** 公开数据没有载重标签，也没法从连拍里看出空/半/满。所以检测走真实 pipeline，载重分档用 `samples/load_demo/` 里三张示例图做 mock——只证明 S4 公式能跑，不声称真实精度。
+**有个前提要说清楚：** 公开数据没有载重标签，也没法从连拍里看出空/半/满。所以检测走真实 pipeline，载重分档用 `samples/load_demo/` 里三张示例图做 mock——只证明分档公式能跑通，不声称真实精度。
 
 ---
 
@@ -32,7 +32,9 @@ python3 scripts/infer.py --image data/images/val/huizhong6_tv_10p50_v000.jpg
                               scripts/infer.py
 ```
 
-上线时 S3 检出的 cabin 框直接进 S4；本仓库因缺载重标签，S4 单独用 mock 演示。
+上线时：`infer.py` 检出的 cabin 框 → `load_estimator.py` 算 Coefload → 比阈值出档位。本仓库缺载重标签，后半段单独用 mock 演示。
+
+（专利里的 S1–S4 步骤对照见 [`docs/patent_flow.md`](docs/patent_flow.md)。）
 
 分档规则（`configs/thresholds.yaml`，演示值 `loadhalf=2.8`, `loadfull=2.2`）：
 
@@ -97,4 +99,4 @@ docs/images/           README 附图
 - 封闭船（bihai）的 cabin 是工程近似；AIS 有船长船宽，替代不了像素级 cabin 框。
 - 演示阈值 2.8 / 2.2 是占位，上线要客户数据标定。
 
-专利全文对照见 [`docs/patent_flow.md`](docs/patent_flow.md)。
+专利全文对照见 [`docs/patent_flow.md`](docs/patent_flow.md)（含 S1–S4 步骤表）。

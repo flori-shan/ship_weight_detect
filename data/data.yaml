@@ -1,0 +1,7 @@
+path: /Users/weki/js/面试/ship_weight_detect/data
+train: images/train
+val: images/val
+
+names:
+  0: ship
+  1: cabin

@@ -1,0 +1,7 @@
+{
+  "description": "示例帧 C（huizhong6 侧视）：cabin 条带较窄 → Coefload 落入满载区间。侧视露出高度不同，仅作示意。",
+  "load_status_expected": "full",
+  "image": "samples/load_demo/full_side.jpg",
+  "ships": [[541, 603, 242, 130]],
+  "cabins": [[663, 683, 100, 50]]
+}

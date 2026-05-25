@@ -1,0 +1,11 @@
+# 载重分级阈值（专利 CN 118397574 A）
+# Coefload = wcabin / hcabin
+# 数值需按船型、机位、视角现场标定；以下为演示默认值
+
+loadhalf: 2.8   # Coefload > loadhalf  → 空载 (empty)
+loadfull: 2.2   # Coefload < loadfull  → 满载 (full)
+               # loadfull <= Coefload <= loadhalf → 半载 (half)
+
+# 检测置信度
+conf_threshold: 0.25
+iou_threshold: 0.45

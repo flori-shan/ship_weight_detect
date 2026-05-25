@@ -1,0 +1,7 @@
+{
+  "description": "示例帧 B（huizhong6 侧视）：cabin 条带中等 → Coefload 落入半载区间。非真实半载，仅演示分档。",
+  "load_status_expected": "half",
+  "image": "samples/load_demo/half_side.jpg",
+  "ships": [[286, 546, 158, 55]],
+  "cabins": [[306, 575, 60, 23]]
+}

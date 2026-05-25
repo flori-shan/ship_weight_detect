@@ -1,0 +1,7 @@
+{
+  "description": "示例帧 A（huizhong6 侧视）：cabin 条带较宽 → Coefload 落入空载区间。公开数据无载重标签，仅示意。",
+  "load_status_expected": "empty",
+  "image": "samples/load_demo/empty_side.jpg",
+  "ships": [[752, 625, 501, 128]],
+  "cabins": [[876, 705, 372, 45]]
+}

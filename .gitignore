@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.idea/
+.vscode/
+
+# 原始多模态大包（体积大，不入库）
+20250305103638_*/
+
+# 训练产物 / 权重（根目录误下的也忽略）
+runs/
+yolov8s.pt
+/yolov8n.pt
+weights/best.pt
+weights/best.onnx
+weights/yolov8s.pt
+!weights/yolov8n.pt
+weights/*.pt
+!weights/yolov8n.pt
+weights/*.onnx
+
+# YOLO 标签缓存
+*.cache
+
+# 本地输出
+outputs/
+data/verify/
+
+# 大文件
+*.csv
+!configs/*.yaml
